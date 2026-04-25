@@ -3,58 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chat com umsimplesfdp</title>
-    <style>
-        body { font-family: sans-serif; background: #121212; color: white; display: flex; flex-direction: column; height: 100vh; margin: 0; }
-        #chat { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
-        .msg { padding: 10px; border-radius: 8px; max-width: 80%; }
-        .user { background: #333; align-self: flex-end; }
-        .rodrigo { background: #0056b3; align-self: flex-start; }
-        #input-area { padding: 20px; background: #1e1e1e; display: flex; gap: 10px; }
-        input { flex: 1; padding: 10px; border-radius: 5px; border: none; }
-        button { padding: 10px 20px; background: #00c853; border: none; color: white; cursor: pointer; border-radius: 5px; }
-        button:disabled { background: #555; }
-    </style>
+    <title>Chat - asimples-ai</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h3 style="text-align: center;">Um Simples FDP - IA</h3>
-    <div id="chat"></div>
-    <div id="input-area">
-        <input type="text" id="prompt" placeholder="Mande sua lógica...">
-        <button id="sendBtn" onclick="sendMessage()">Enviar</button>
+    <div id="game-container">
+        <header>
+            <h1>ASIMPLE-AI</h1>
+        </header>
+
+        <div id="chat-box">
+            </div>
+
+        <div id="input-container">
+            <input type="text" id="prompt" placeholder="FALA COMIGO MEU LINDO..." autocomplete="off">
+            <button id="sendBtn">ENVIAR</button>
+        </div>
     </div>
 
-    <script>
-        const chat = document.getElementById('chat');
-        const btn = document.getElementById('sendBtn');
-
-        async function sendMessage() {
-            const input = document.getElementById('prompt');
-            const text = input.value;
-            if(!text) return;
-
-            chat.innerHTML += `<div class="msg user">${text}</div>`;
-            input.value = '';
-            btn.disabled = true;
-
-            try {
-                const response = await fetch('https://ia.umsimplesfdp.online/api/generate', {
-                    method: 'POST',
-                    body: JSON.stringify({
-                        model: 'rodrigo',
-                        prompt: text,
-                        stream: false
-                    })
-                });
-                
-                const data = await response.json();
-                chat.innerHTML += `<div class="msg rodrigo">${data.response}</div>`;
-                chat.scrollTop = chat.scrollHeight;
-            } catch (e) {
-                chat.innerHTML += `<div class="msg rodrigo">Erro: Camada 5 offline.</div>`;
-            }
-            btn.disabled = false;
-        }
-    </script>
+    <script src="js/chat.js"></script>
 </body>
 </html>
