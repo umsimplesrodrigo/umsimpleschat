@@ -2,6 +2,21 @@ const chatBox = document.getElementById('chat-box');
 const input = document.getElementById('prompt');
 const btn = document.getElementById('sendBtn');
 
+document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('sendBtn');
+    const input = document.getElementById('prompt');
+
+    if (btn) {
+        btn.addEventListener('click', sendMessage);
+    }
+
+    if (input) {
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+    }
+});
+
 function getTime() {
     const now = new Date();
     return now.getHours().toString().padStart(2, '0') + ':' + 
